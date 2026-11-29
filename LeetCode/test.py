@@ -1,24 +1,16 @@
+
+from typing import List
+
 class Solution:
-    def finalPrices(self, prices: list[int]) -> list[int]:
-        res = []
-        st = []
 
-        for i in range(len(prices)-1 , -1 , -1):
-            if not st:
-                st.append(prices[i])
-                res.append(prices[i])
-            else:
-                while st and st[-1] > prices[i]:
-                    st.pop()
-                if not st :
-                    st.append(prices[i])
-                    res.append(prices[i])
-                else:
-                    res.append(prices[i]- st[-1] )
-                    st.append(prices[i])
-        res.reverse()
+  def finalPrices(self, prices: List[int]) -> List[int]:
+    answer = list(prices)
+    stack = []  # Stores indices of items waiting for a discount
 
-        return res
+    for i, price in enumerate(prices):
+      while stack and prices[stack[-1]] >= price:
+        idx = stack.pop()
+        answer[idx] -= price
+      stack.append(i)
 
-sol = Solution()
-print(f" Sol = {sol.finalPrices([10,1,1,6])} ")
+    return answer
