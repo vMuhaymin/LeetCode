@@ -1,18 +1,24 @@
 class Solution:
-    def findDisappearedNumbers(self, nums):
+    def finalPrices(self, prices: list[int]) -> list[int]:
         res = []
+        st = []
 
-        for num in nums:
-            index = abs(num) - 1
-            nums[index] = -abs(nums[index])
-            print(f"f index = {index} | nums[index] = {nums[index]}")
-
-        for i in range(len(nums)):
-            if nums[i] > 0:
-                res.append(i + 1)
+        for i in range(len(prices)-1 , -1 , -1):
+            if not st:
+                st.append(prices[i])
+                res.append(prices[i])
+            else:
+                while st and st[-1] > prices[i]:
+                    st.pop()
+                if not st :
+                    st.append(prices[i])
+                    res.append(prices[i])
+                else:
+                    res.append(prices[i]- st[-1] )
+                    st.append(prices[i])
+        res.reverse()
 
         return res
 
-
 sol = Solution()
-print(f" {sol.findDisappearedNumbers(nums = [4,3,2,7,8,2,3,1])} ")
+print(f" Sol = {sol.finalPrices([10,1,1,6])} ")
