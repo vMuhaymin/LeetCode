@@ -8,18 +8,14 @@ class Solution:
                 st.append(prices[i])
                 res.append(prices[i])
             else:
-                prv = st.pop()
-                if prv <= prices[i]:
-                        res.append(prices[i] - prv)
-                        st.append(prv)
-                else:
-                    while st and prv > prices[i] :
-                        prv = st.pop()
-                        if prv <= prices[i]:
-                            res.append(prices[i] - prv)
-                            st.append(prv)
+                while st and st[-1] > prices[i]:
+                    st.pop()
+                if not st :
                     st.append(prices[i])
-        return res
+                    res.append(prices[i])
+                else:
+                    res.append(prices[i]- st[-1] )
+                    st.append(prices[i])
+        res.reverse()
 
-sol = Solution()
-print(f" Sol = {sol.finalPrices([8,4,6,2,3])} ")
+        return res
