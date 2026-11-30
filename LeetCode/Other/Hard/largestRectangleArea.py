@@ -7,6 +7,7 @@ class Solution:
         for i , height in enumerate(heights) :    
             if not st:
                 st.append([i , heights[i]])
+            #Check the top of the stack's height
             elif st[-1][1]<= height:
                     st.append([i , height])
             else:
@@ -14,10 +15,11 @@ class Solution:
                       idx , prvH = st.pop()
                       max_area = max( max_area , prvH * (i - idx))
                 if height != 0 :
-                    st.append( [idx , height])
-        while st :
+                    st.append( [idx , height]) #Add the current top's stack index, and maintain the height 
+        #For the rest of the stack, Calulcate the hight that extended to the end
+        while st : 
             idx , height = st.pop()
-            max_area = max( max_area , height * (len(heights) - idx))
+            max_area = max( max_area , height * (len(heights) - idx)) 
 
         return max_area  
 
